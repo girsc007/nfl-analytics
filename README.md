@@ -3,53 +3,54 @@
 Exploring NFL team and quarterback efficiency with play-by-play data from
 [nflverse](https://github.com/nflverse), using Python, pandas and matplotlib.
 
-## Team efficiency (2026 season, through week 11)
+## Team efficiency (2026 season, through week 12)
 
 ![2026 team efficiency](figures/team_efficiency_2026.png)
 
 Each dot is a team: **offensive EPA per play** (x) vs. **defensive EPA per play allowed** (y,
 inverted so up is good). Teams in the top-right are good on both sides of the ball.
 
-- **SF** had the best combination of offense and defense by a wide margin, ahead of **KC**, with **CHI** and
-  **CIN** essentially tied for third.
-- **MIN**, **SEA** and **TB** had the three best defenses, despite below-average offenses.
-- **DAL** had a top-four offense undone by the league's fourth-worst defense; **LV** allowed the most EPA/play.
+- **SF** had the best combination of offense and defense by a wide margin, ahead of **KC**, with **CIN** and
+  **JAX** essentially tied for third.
+- **MIN** and **SEA** had the two best defenses, despite below-average offenses.
+- **DAL** had the third-best offense undone by the league's third-worst defense; **TEN** allowed the most EPA/play.
 
-## Passing vs. rushing (2026 season, through week 11)
+## Passing vs. rushing (2026 season, through week 12)
 
 ![2026 pass vs. rush EPA](figures/team_pass_vs_rush_2026.png)
 
 Offensive EPA/play split into dropbacks (x) and designed runs (y), with both axes on the same scale.
 
-- **Passing is more efficient:** the league averaged **+0.069** EPA per dropback vs. **−0.044** per designed run.
-  Six teams ran more efficiently than they passed: **PIT, TB, ATL, IND and TEN**, plus **LAC** by just 0.02.
+- **Passing is more efficient:** the league averaged **+0.063** EPA per dropback vs. **−0.042** per designed run.
+  Six teams ran more efficiently than they passed: **TB, ATL, PIT and IND**, plus **LAC** and **TEN** by just
+  0.03–0.04.
 - **Passing separates teams:** pass EPA varies more between teams than rush EPA
-  (std. dev. 0.13 vs. 0.08). **SF** and **CIN** had the best passing offenses, ahead of **BUF**, **JAX** and **DAL**.
-- **Run-heavy ≠ run-efficient:** pass rate has only a weak correlation with pass efficiency so far (r = 0.26).
-  PIT ran better than it passed yet had the 2nd-highest pass rate.
-- **Good offenses aren't reliably good at both yet** (r = 0.13 between pass and rush EPA, far weaker than a full
-  season typically shows). **SF, KC, DAL and BUF** lead the teams that are above average at both.
+  (std. dev. 0.12 vs. 0.08). **SF** and **CIN** had the best passing offenses, ahead of **JAX**, **DAL** and **DET**.
+- **Run-heavy ≠ run-efficient:** pass rate has only a modest correlation with pass efficiency so far (r = 0.33).
+  PIT ran better than it passed yet had the 4th-highest pass rate.
+- **Good offenses aren't reliably good at both yet** (r = 0.17 between pass and rush EPA, far weaker than a full
+  season typically shows). **SF, DAL, KC and DET** lead the teams that are above average at both.
 
-## Run direction (2026 season, through week 11)
+## Run direction (2026 season, through week 12)
 
 ![2026 run direction](figures/run_direction_2026.png)
 
 Designed runs split by lane, using nflverse's run location and gap with left and right combined:
 **inside** (guard gaps and middle), **off tackle** and **outside** (around the end). The left panel shows
 how each team divides its carries; the right panel shows EPA per carry in each lane, colored against the
-league average for that lane. Most teams have only 20–40 off-tackle or outside carries so far, so these
+league average for that lane. Most teams have only about 40–60 off-tackle or outside carries so far, so these
 cells are noisy; the ★ marks the few differences that are statistically clear.
 
 - **Outside runs work best, but are used least:** the league averaged **+0.03** EPA per carry outside vs.
-  **−0.00** off tackle and **−0.05** inside, yet only 22% of designed runs went outside (54% inside).
+  **+0.00** off tackle and **−0.05** inside, yet only 22% of designed runs went outside (54% inside).
 - **Running outside more isn't a shortcut:** teams with a higher outside share were slightly *worse* overall
-  (r = −0.28). **LAC** (39% outside) and **SEA** (36%) ran outside the most; SEA had the worst run game
-  (−0.18 per carry) and LAC was in the bottom five.
-- **KC** (+0.11 per carry), **PIT** (+0.10) and **LA** (+0.09) had the best run games: KC around the edge
-  (+0.29 outside on 41 carries), PIT through the middle (+0.24 inside) and LA off tackle (+0.20, but on only
-  24 carries). **LA** (70%), **CIN** (68%), **BUF** (67%) and **NO** (66%) were the most inside-heavy.
+  (r = −0.25). **LAC** (39% outside) and **SEA** (36%) ran outside the most; SEA had the worst run game
+  (−0.17 per carry) and LAC the seventh-worst.
+- **DET** and **KC** (+0.10 per carry), **LA** (+0.09) and **TB** (+0.08) had the best run games: DET off tackle
+  (+0.20 on 86 carries), KC around the edge (+0.29 outside on 41), TB outside too (+0.23 on 47) and LA outside
+  (+0.14, but on only 31 carries). **LA** (71%), **BUF** (67%), **NO** and **CIN** (66%) were the most inside-heavy.
 
-## Pass/run tendencies by down (2026 season, through week 11)
+## Pass/run tendencies by down (2026 season, through week 12)
 
 ![2026 pass tendency by down](figures/pass_tendency_by_down_2026.png)
 
@@ -59,13 +60,13 @@ distance, field position, score and time, so it reflects play-calling rather tha
 re-centered so the league average is 0 on every down. The color uses the same measure: blue passes more
 than a typical team would in the same situations, orange runs more.
 
-- **The most run-leaning 1st-down offenses** were LAC (38% pass, −13.9 points vs. league average),
-  TB (−11.3) and PHI (−9.1). CIN (68% pass, +17.1) was by far the most pass-leaning, ahead of CAR (+6.9),
-  LV (+6.8) and CLE (+6.0).
-- **Tendencies change by down.** A team's 1st-down tendency only loosely predicts its 2nd-down tendency (r = 0.37).
-- **LV** (−11.6) was the most run-heavy on 2nd down, ahead of **NYJ, TEN and TB** (−9 to −10 points). **MIA** was
-  the most run-heavy on 3rd down by far (−12.4), while **MIN** (+7.5), **CIN** (+7.2) and **KC** (+7.1) were the
-  most pass-heavy.
+- **The most run-leaning 1st-down offenses** were LAC (36% pass, −14.9 points vs. league average),
+  TB (−10.7) and PHI (−8.4). CIN (67% pass, +17.1) was by far the most pass-leaning, ahead of LV (+7.4),
+  SF (+7.1) and CLE (+6.6).
+- **Tendencies change by down.** A team's 1st-down tendency only loosely predicts its 2nd-down tendency (r = 0.29).
+- **LV** (−12.8) was the most run-heavy on 2nd down, ahead of **NYJ, ATL and TEN** (−8.5 to −10 points). **MIA** was
+  the most run-heavy on 3rd down (−11.4), ahead of **JAX** (−8.1), while **KC** (+8.3) and **MIN** (+7.7) were the
+  most pass-heavy, ahead of **DAL** and **CIN** (+5.3).
 - **Why re-center?** `xpass` is fit on all plays, including garbage time, so in the competitive situations
   analyzed here it needn't match the league's actual pass rate. So far the gap is small (about 1 point fewer
   passes than predicted on 3rd down, near zero on 1st and 2nd), but comparing to the league average keeps
@@ -73,7 +74,7 @@ than a typical team would in the same situations, orange runs more.
 
 ## Weekly matchup mismatches
 
-![2026 week 12 matchups](figures/matchups_2026_wk12.png)
+![2026 week 13 matchups](figures/matchups_2026_wk13.png)
 
 `scripts/matchups.py` rates every team's **pass offense, rush offense, pass defense and rush defense**
 (EPA/play, using only games before the target week), then scores each offense-vs-defense matchup:
@@ -111,50 +112,50 @@ and shrinking them cut prediction error by about 22%. Opponent adjustment adds a
 top, mainly for rushing, though one season is not enough to be confident about a gain that size.
 Passing mismatches remain far more predictive than rushing ones.
 
-## Quarterbacks (2026 season, through week 11)
+## Quarterbacks (2026 season, through week 12)
 
 ![2026 QB accuracy vs. production](figures/qb_epa_vs_cpoe_2026.png)
 
 | # | QB | Team | Dropbacks | EPA/db | CPOE | Success % |
 |---|---|---|---:|---:|---:|---:|
-| 1 | B.Purdy | SF | 248 | +0.360 | +5.8 | 57.7 |
-| 2 | J.Burrow | CIN | 340 | +0.266 | +9.3 | 56.5 |
-| 3 | C.Williams | CHI | 214 | +0.235 | +5.8 | 51.9 |
-| 4 | J.Allen | BUF | 282 | +0.229 | +2.6 | 48.6 |
-| 5 | T.Lawrence | JAX | 263 | +0.223 | +3.3 | 51.0 |
-| 6 | P.Mahomes | KC | 291 | +0.195 | +2.1 | 50.5 |
-| 7 | J.Goff | DET | 263 | +0.182 | +1.0 | 51.0 |
-| 8 | D.Prescott | DAL | 325 | +0.182 | +0.5 | 49.8 |
-| 9 | D.Maye | NE | 254 | +0.168 | +5.9 | 50.4 |
-| 10 | C.Stroud | HOU | 321 | +0.159 | +1.6 | 47.7 |
+| 1 | B.Purdy | SF | 248 | +0.360 | +5.7 | 57.7 |
+| 2 | J.Burrow | CIN | 361 | +0.259 | +9.1 | 55.7 |
+| 3 | T.Lawrence | JAX | 278 | +0.239 | +3.6 | 51.4 |
+| 4 | C.Williams | CHI | 261 | +0.207 | +3.9 | 51.0 |
+| 5 | D.Prescott | DAL | 345 | +0.205 | +0.9 | 50.1 |
+| 6 | P.Mahomes | KC | 322 | +0.178 | +1.1 | 49.1 |
+| 7 | J.Allen | BUF | 308 | +0.178 | +0.8 | 48.4 |
+| 8 | D.Maye | NE | 254 | +0.168 | +5.9 | 50.4 |
+| 9 | J.Goff | DET | 301 | +0.158 | +1.0 | 50.2 |
+| 10 | C.Stroud | HOU | 371 | +0.149 | +1.5 | 47.7 |
 
-Minimum 165 dropbacks (15 per week played). Full table: [`output/qb_stats_2026.csv`](output/qb_stats_2026.csv).
+Minimum 180 dropbacks (15 per week played). Full table: [`output/qb_stats_2026.csv`](output/qb_stats_2026.csv).
 Ranked bar chart: [`figures/qb_epa_ranking_2026.png`](figures/qb_epa_ranking_2026.png).
 
 ### 3rd down and the red zone
 
 ![2026 QB 3rd-down conversion over expected](figures/qb_third_down_2026.png)
 
-- **3rd down:** Burrow converts 52% of his 3rd-down dropbacks, **+14.7 points** above what the league
-  converts at the same distances, just ahead of Cousins (+14.1), then Williams (+11.4) and Purdy (+9.0).
-  Rodgers (−10.4), Brissett (−8.2), Ward (−8.0) and Daniels (−5.6) are at the bottom.
-- **Mostly noise so far:** with 55–103 third-down dropbacks per QB, the standard error is 4.5 to 6.5 points.
+- **3rd down:** Burrow converts 51% of his 3rd-down dropbacks, **+14.0 points** above what the league
+  converts at the same distances, ahead of Cousins (+11.5), Williams (+10.8) and Purdy (+9.4).
+  Rodgers (−10.1), Brissett (−9.1), Ward (−6.5) and Young (−5.3) are at the bottom.
+- **Mostly noise so far:** with 55–110 third-down dropbacks per QB, the standard error is 4.5 to 6.4 points.
   Only Burrow and Cousins are more than two standard errors above average, and only Rodgers is that far below it.
 
 ![2026 QBs: red zone vs. the rest of the field](figures/qb_red_zone_2026.png)
 
-- **Red zone vs. the rest of the field:** dropbacks inside the 20 average +0.106 EPA, almost twice the
-  +0.058 elsewhere, so each QB is measured against the league average for the zone. Purdy, Williams and
+- **Red zone vs. the rest of the field:** dropbacks inside the 20 average +0.093 EPA, about 70% more than
+  the +0.054 elsewhere, so each QB is measured against the league average for the zone. Purdy, Williams and
   Burrow are well above average in both.
-- **Allen stalls inside the 20:** he's +0.23 EPA/dropback above average between the 20s but −0.17 below
-  it in the red zone, with 4 touchdowns on 45 red-zone dropbacks. Only Mayfield has a bigger drop-off
-  (−0.45 relative to his field play, with 1 touchdown on 28 red-zone dropbacks), though he is below average
-  everywhere. Daniels (−0.36) and Maye (−0.27) are next.
-- **The other way:** Penix, Murray and Shough are below average between the 20s but well above it in
-  the red zone, though on only 20–46 red-zone dropbacks each.
-- **Small samples:** red-zone dropbacks range from 20 to 58 per QB, so red-zone EPA varies between QBs
+- **Allen stalls inside the 20:** he's +0.20 EPA/dropback above average between the 20s but −0.33 below
+  it in the red zone, with 4 touchdowns on 48 red-zone dropbacks: the biggest drop-off of any QB (−0.53
+  relative to his field play). Daniels (−0.42) is next, then Brissett (−0.32) and Mayfield (−0.31), who are
+  below average everywhere.
+- **The other way:** Penix, Darnold, Watson and Shough are below average between the 20s but above it in
+  the red zone, though on only 24–49 red-zone dropbacks each.
+- **Small samples:** red-zone dropbacks range from 23 to 62 per QB, so red-zone EPA varies between QBs
   almost twice as much as EPA elsewhere (std. dev. 0.26 vs. 0.14), and the two correlate only moderately
-  (r = 0.53). Situational splits like these are much less stable from season to season than overall
+  (r = 0.47). Situational splits like these are much less stable from season to season than overall
   efficiency, so read them as what has happened, not as a skill.
 
 Tables: [`output/qb_third_down_2026.csv`](output/qb_third_down_2026.csv),
