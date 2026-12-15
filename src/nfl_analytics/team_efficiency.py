@@ -107,7 +107,7 @@ def plot_pass_vs_rush(split: pd.DataFrame, title: str, subtitle: str,
     ax.axvline(split["pass_epa"].mean(), color=TEXT_MUTED, linestyle="--", linewidth=1, zorder=1)
     ax.axhline(split["rush_epa"].mean(), color=TEXT_MUTED, linestyle="--", linewidth=1, zorder=1)
     # Draw the logos first so the axis limits below are fit to the data.
-    labels, _ = plot_team_points(ax, split["pass_epa"], split["rush_epa"], split.index)
+    labels, boxes = plot_team_points(ax, split["pass_epa"], split["rush_epa"], split.index)
 
     ax.set_aspect("equal", adjustable="datalim")
     ax.margins(0.08)
@@ -140,6 +140,10 @@ def plot_pass_vs_rush(split: pd.DataFrame, title: str, subtitle: str,
     add_footnote(fig, "Data: nflverse via nflreadpy  ·  Dashed lines = league average  ·  "
                       "Both axes on the same scale")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
+    # The equal aspect is applied lazily at draw time; settle it first so
+    # spread_logos measures overlaps against the final data-to-screen scale.
+    ax.apply_aspect()
+    spread_logos(ax, boxes, color=TEXT_MUTED)
 
     if save_path:
         fig.savefig(save_path, dpi=150)

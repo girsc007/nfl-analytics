@@ -54,7 +54,8 @@ def _place_labels(ax, names, anchors, obstacles, gap: float = 3,
     far out with a leader line, and takes the first spot that is inside the axes
     and clear of everything placed so far. A spot without a leader line must also
     be clearly closer to its own marker than to any other, so the name can't be
-    misread as a neighbor's. If no spot is clear, the least-covered one wins. `pad`
+    misread as a neighbor's: nearer its own marker both edge to edge and center to
+    center. If no spot is clear, the least-covered one wins. `pad`
     is the (x, y) clearance in pixels kept around each name. For the closeness
     test, other markers count at `fill` of their size, since logos have some
     transparent padding. Deterministic: the same data gives the same chart.
@@ -125,7 +126,12 @@ def _place_labels(ax, names, anchors, obstacles, gap: float = 3,
                 own = distance(box, marker_boxes[i])
                 nearest_other = min((distance(box, m) for j, m in enumerate(core_boxes)
                                      if j != i), default=np.inf)
-                ok = own + 4 < nearest_other
+                # Centers too: a diagonal spot can be nearest its own marker's
+                # edge yet sit squarely under a neighbor, reading as theirs.
+                own_center = np.hypot(x - cx, y - cy)
+                ok = (own + 4 < nearest_other
+                      and all(own_center < np.hypot(x - ox_, y - oy_)
+                              for j, (ox_, oy_) in enumerate(centers) if j != i))
             if clash == 0 and ok:
                 chosen = (x, y, box, leader)
                 break
@@ -143,12 +149,13 @@ def _place_labels(ax, names, anchors, obstacles, gap: float = 3,
 
 
 def _label_qb_points(ax, qbs: pd.DataFrame, x: str, y: str, boxes: list,
-                     captions: list) -> None:
+                     captions: list, lines: list | None = None) -> None:
     """Spread overlapping logos and place every QB's name around its marker.
 
     Call after the final layout (tight_layout), since both steps work in pixels.
     `boxes` are the logo artists from `plot_logos` (None for a QB drawn as a dot),
-    `captions` any corner texts the names must avoid.
+    `captions` any corner texts the names must avoid, `lines` any reference lines
+    (each a pair of (x, y) data points) that names shouldn't sit on.
     """
     fig = ax.figure
     # Pull apart logos that overlap (leader dot back to the true point).
@@ -166,6 +173,12 @@ def _label_qb_points(ax, qbs: pd.DataFrame, x: str, y: str, boxes: list,
     true_points = [Bbox.from_extents(px - 3, py - 3, px + 3, py + 3)
                    for px, py in ax.transData.transform(qbs[[x, y]].values)]
     obstacles = anchors + true_points + [c.get_window_extent(renderer) for c in captions]
+    for start, end in lines or []:
+        # A line as a chain of small boxes, so a name can sit beside it but not on it.
+        (x0, y0), (x1, y1) = ax.transData.transform([start, end])
+        steps = max(int(np.hypot(x1 - x0, y1 - y0) / 4), 1)
+        obstacles += [Bbox.from_extents(px - 1, py - 1, px + 1, py + 1)
+                      for px, py in zip(np.linspace(x0, x1, steps), np.linspace(y0, y1, steps))]
     _place_labels(ax, list(qbs["name"]), anchors, obstacles)
 
 
@@ -403,7 +416,8 @@ def plot_red_zone_vs_field(split: pd.DataFrame, title: str, subtitle: str,
                       f"{int(split['rz_dropbacks'].min())}–{int(split['rz_dropbacks'].max())}")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
 
-    _label_qb_points(ax, split, "field_vs_avg", "rz_vs_avg", boxes, captions)
+    _label_qb_points(ax, split, "field_vs_avg", "rz_vs_avg", boxes, captions,
+                     lines=[((lo, lo), (hi, hi))])
 
     if save_path:
         fig.savefig(save_path, dpi=150)
