@@ -117,11 +117,22 @@ def plot_pass_vs_rush(split: pd.DataFrame, title: str, subtitle: str,
     ax.plot([low, high], [low, high], color=TEXT_SECONDARY, linewidth=1, zorder=1)
     ax.set_xlim(xlim)
     ax.set_ylim(ylim)
-    # Label the diagonal a third of the way up its visible stretch, where it
-    # passes through open space between the two clusters of teams.
+    # Label the diagonal on the stretch farthest from any team, so the label
+    # never sits on a logo. The label runs up-right along the line, just above
+    # it; score each candidate by its closest team to that span.
     start, end = max(xlim[0], ylim[0]), min(xlim[1], ylim[1])
-    label_at = start + (end - start) * 0.38
-    ax.text(label_at, label_at, "  pass = rush", rotation=45, rotation_mode="anchor",
+    span = (end - start) * 0.16           # label length, in x data units
+    lift = (end - start) * 0.02           # text sits slightly above-left of the line
+    pts = split[["pass_epa", "rush_epa"]].to_numpy()
+
+    def clearance(a: float) -> float:
+        s = np.linspace(a, a + span, 12)
+        line = np.column_stack([s - lift, s + lift])
+        return np.min(np.linalg.norm(pts[:, None, :] - line[None, :, :], axis=2))
+
+    candidates = np.linspace(start + (end - start) * 0.05, end - span - (end - start) * 0.05, 60)
+    label_at = max(candidates, key=clearance)
+    ax.text(label_at, label_at, "pass = rush", rotation=45, rotation_mode="anchor",
             ha="left", va="bottom", fontsize=9, color=TEXT_SECONDARY)
 
     if labels:
